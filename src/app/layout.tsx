@@ -2,8 +2,6 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Metadata } from "next";
 import Script from "next/script";
-import PageTransitionWrapper from "@/components/wrapper/PageTransitionWrapper";
-import { TransitionProvider } from "@/lib/context/TransitionContext";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -26,9 +24,7 @@ export default function RootLayout({
           data-website-id="711e7bc2-cee7-4f07-bae4-f8cb22c643f4"
           strategy="afterInteractive"
         />
-        <TransitionProvider>
-          <PageTransitionWrapper>{children}</PageTransitionWrapper>
-        </TransitionProvider>
+        {children}
       </body>
     </html>
   );
