@@ -3,49 +3,42 @@
 
 @custom-variant dark (&:is(.dark *));
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --foreground-rgb: 243, 231, 214;
+  --background-start-rgb: 23, 19, 16;
+  --background-end-rgb: 23, 19, 16;
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --background: #171310;
+  --foreground: #f3e7d6;
+  --card: #221c17;
+  --card-foreground: #f3e7d6;
+  --popover: #221c17;
+  --popover-foreground: #f3e7d6;
+  --primary: #c4622d;
+  --primary-foreground: #171310;
+  --secondary: #2a221c;
+  --secondary-foreground: #f3e7d6;
+  --muted: #2a221c;
+  --muted-foreground: #cbb8a4;
+  --accent: #2a221c;
+  --accent-foreground: #f3e7d6;
+  --destructive: #ffb3b8;
+  --border: rgba(243, 231, 214, 0.28);
+  --input: rgba(243, 231, 214, 0.28);
+  --ring: #e7a06a;
+  --hover-fill: #d0723a;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+  --sidebar: #221c17;
+  --sidebar-foreground: #f3e7d6;
+  --sidebar-primary: #c4622d;
+  --sidebar-primary-foreground: #171310;
+  --sidebar-accent: #2a221c;
+  --sidebar-accent-foreground: #f3e7d6;
+  --sidebar-border: rgba(243, 231, 214, 0.28);
+  --sidebar-ring: #e7a06a;
 }
 
 @layer utilities {
@@ -54,39 +47,37 @@
   }
 }
 
-/* Custom Scrollbar Styles */
+html {
+  scrollbar-color: #c4622d #171310;
+}
+
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
-  background: none;
-  border: none;
-  margin: 0;
-  padding: 0;
-  border-radius: 99999999999px;
-  background-color: rgba(1, 1, 1, 0.1);
-  backdrop-filter: blur(8px);
-
+  background-color: #171310;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: rgba(1, 1, 1, 1) !important;
-  border: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
+  background-color: #171310;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(58, 58, 58, 0.8);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999999px;
-  transition: all 0.2s ease;
+  background: #c4622d;
+  border: 2px solid #171310;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #d0723a;
+}
+
+.admin-shell,
+.auth-screen {
+  --color-white: #f3e7d6;
+  --color-black: #171310;
+  background: #171310;
+  color: #f3e7d6;
+  font-family: var(--font-display), "Avenir Next", "Segoe UI", sans-serif;
+  min-height: 100vh;
 }
 
 .no-visible-scrollbar {
