@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { Meteors } from "../../../../components/meteors";
 import { Projects } from "@prisma/client";
 import { useEffect, useRef, useState } from "react";
 import { IconEditCircle } from "@tabler/icons-react";
@@ -129,7 +130,7 @@ export default function ProjectCardEditable(project: Projects) {
             <span className="absolute -bottom-0 left-[1.125rem] h-px w-[calc(100%-2.25rem)] bg-gradient-to-r from-emerald-400/0 via-emerald-400/90 to-emerald-400/0 transition-opacity duration-500 group-hover:opacity-40" />
           </button>
         </div>
-
+        <Meteors number={1} />
         <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
           <ModalContent>
             {(onClose) => (

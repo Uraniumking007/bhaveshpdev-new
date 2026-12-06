@@ -48,7 +48,7 @@ export default function SignupPage() {
         throw new Error(result.error);
       }
 
-      router.push("/signin");
+      router.push("/admin/signin");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to sign up");
     } finally {
@@ -69,7 +69,7 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="auth-screen flex items-center justify-center p-4">
+    <div className="min-h-screen bg-black flex items-center justify-center p-4">
       <div className="w-full max-w-md space-y-8">
         <div className="text-center">
           <h1 className="text-3xl font-bold text-white">Create an Account</h1>
@@ -141,7 +141,11 @@ export default function SignupPage() {
 
             <Button
               type="submit"
-              className={cn("w-full", isLoading && "opacity-50 cursor-not-allowed")}
+              className={cn(
+                "w-full bg-blue-500 hover:bg-blue-600 text-white",
+                "transition-all duration-300",
+                isLoading && "opacity-50 cursor-not-allowed"
+              )}
               disabled={isLoading}
             >
               {isLoading ? "Creating account..." : "Sign up"}
@@ -153,7 +157,7 @@ export default function SignupPage() {
               <div className="w-full border-t border-white/10" />
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-background text-muted-foreground">
+              <span className="px-2 bg-black text-white/70">
                 Or continue with
               </span>
             </div>
@@ -162,8 +166,11 @@ export default function SignupPage() {
           <Button
             type="button"
             onClick={handleGitHubSignup}
-            variant="outline"
-            className="w-full flex items-center justify-center gap-2"
+            className={cn(
+              "w-full bg-white/10 hover:bg-white/20 text-white",
+              "transition-all duration-300",
+              "flex items-center justify-center gap-2"
+            )}
           >
             <IconBrandGithub className="w-5 h-5" />
             Continue with GitHub

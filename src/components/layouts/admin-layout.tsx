@@ -34,6 +34,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
+import { SparklesCore } from "@/components/ui/sparkles";
 import { signOut } from "next-auth/react";
 
 type NavigationItem = {
@@ -51,7 +52,7 @@ const navigation: NavigationItem[] = [
     href: "/admin/certifications",
     icon: IconCertificate,
   },
-  { name: "Confirmations", href: "/admin/backdoors", icon: IconLock },
+  { name: "Backdoors", href: "/admin/backdoors", icon: IconLock },
   { name: "Settings", href: "/admin/settings", icon: IconSettings },
 ];
 
@@ -61,10 +62,7 @@ function NavigationLinks({ activeHref }: { activeHref: string }) {
   return (
     <SidebarMenu>
       {navigation.map((item) => {
-        const isActive =
-          item.href === "/admin"
-            ? activeHref === "/admin"
-            : activeHref === item.href || activeHref.startsWith(`${item.href}/`);
+        const isActive = activeHref.startsWith(item.href);
         return (
           <SidebarMenuItem key={item.href}>
             <SidebarMenuButton asChild isActive={isActive} tooltip={item.name}>
@@ -89,26 +87,23 @@ export function AdminLayout({ children }: { children: ReactNode }) {
 
   const activeHref = useMemo(() => {
     return (
-      navigation.find((item) =>
-        item.href === "/admin"
-          ? pathname === "/admin"
-          : pathname === item.href || pathname.startsWith(`${item.href}/`),
-      )?.href ?? navigation[0].href
+      navigation.find((item) => pathname.startsWith(item.href))?.href ??
+      navigation[0].href
     );
   }, [pathname]);
 
   return (
     <SidebarProvider>
-      <div className="admin-shell flex min-h-screen w-full">
-        <Sidebar collapsible="icon" className="border-r border-sidebar-border">
+      <div className="flex min-h-screen w-full bg-black text-white">
+        <Sidebar collapsible="icon" className="border-r border-white/10">
           <SidebarHeader>
-            <div className="flex items-center gap-3 rounded-lg bg-sidebar-accent px-2 py-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-semibold">
+            <div className="flex items-center gap-3 rounded-lg bg-white/5 px-2 py-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-black font-semibold">
                 BP
               </div>
               <div className="leading-tight">
-                <p className="text-sm font-semibold">Bhavesh Patil</p>
-                <p className="text-xs text-muted-foreground">Admin</p>
+                <p className="text-sm font-semibold">Bhavesh P Dev</p>
+                <p className="text-xs text-white/60">Admin Console</p>
               </div>
             </div>
             <SidebarInput placeholder="Search navigation…" />
@@ -134,18 +129,39 @@ export function AdminLayout({ children }: { children: ReactNode }) {
           </SidebarFooter>
           <SidebarRail />
         </Sidebar>
-        <SidebarInset className="bg-background text-foreground">
-          <header className="sticky top-0 z-20 flex h-12 items-center border-b border-border bg-background px-4 lg:px-6">
+        <SidebarInset className="bg-black text-white">
+          <header className="sticky top-0 z-20 flex h-16 items-center border-b border-white/10 bg-black/70 px-4 backdrop-blur-md lg:px-8">
             <div className="flex flex-1 items-center gap-3">
-              <SidebarTrigger />
-              <h1 className="text-base font-semibold">Admin</h1>
+              <SidebarTrigger className="text-white" />
+              <div>
+                <p className="text-xs uppercase tracking-wide text-white/60">
+                  Admin Portal
+                </p>
+                <h1 className="text-2xl font-semibold">Control Center</h1>
+              </div>
             </div>
-            <Button variant="outline" size="sm" onClick={() => signOut()}>
-              Log out
+            <Button
+              variant="outline"
+              size="sm"
+              className="border-white/30 text-white"
+              onClick={() => signOut()}
+            >
+              Logout
             </Button>
           </header>
-          <div className="flex-1 px-4 py-5 lg:px-6">
-            <div className="rounded-lg border border-border bg-card p-4 lg:p-6">{children}</div>
+          <div className="flex-1 px-4 py-6 lg:px-8 lg:py-8">
+            <div className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5/10">
+              <SparklesCore
+                id="admin-sidebar-stars"
+                background="transparent"
+                minSize={0.6}
+                maxSize={1.2}
+                particleDensity={70}
+                className="pointer-events-none absolute inset-0"
+                particleColor="#FFFFFF"
+              />
+              <div className="relative z-10 p-4 lg:p-8">{children}</div>
+            </div>
           </div>
         </SidebarInset>
       </div>

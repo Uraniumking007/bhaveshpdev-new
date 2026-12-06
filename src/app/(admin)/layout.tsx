@@ -19,7 +19,7 @@ export default async function Layout({
   }
 
   return (
-    <div className="admin-shell min-h-screen w-full">
+    <div className="min-h-screen bg-black text-white w-full">
       <AdminLayout>
         <Suspense
           fallback={

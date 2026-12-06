@@ -76,13 +76,15 @@ export function BackdoorsClient({ entries }: BackdoorsClientProps) {
 
   return (
     <AdminTable
-      title="Confirmations"
+      title="Backdoors"
       description="Track partner access and payment confirmations."
       actions={
         <BackdoorDialog
           onSuccess={() => router.refresh()}
           trigger={
-            <Button>Add confirmation</Button>
+            <Button className="bg-white/10 text-white hover:bg-white/20">
+              Add backdoor
+            </Button>
           }
         />
       }
@@ -236,7 +238,7 @@ function BackdoorDialog({ onSuccess, trigger }: BackdoorDialogProps) {
 
   return (
     <AdminDialog
-      title="Add confirmation"
+      title="Add backdoor"
       trigger={trigger}
       open={open}
       onOpenChange={setOpen}
