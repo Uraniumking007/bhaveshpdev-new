@@ -382,4 +382,3 @@ export function CertificationAdminCard({
     </motion.div>
   );
 }
-

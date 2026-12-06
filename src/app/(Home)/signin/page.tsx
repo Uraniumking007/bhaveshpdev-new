@@ -75,7 +75,7 @@ const SignInContent = () => {
   };
 
   return (
-    <div className="min-h-screen z-50 w-full flex items-center justify-center">
+    <div className="auth-screen z-50 w-full flex items-center justify-center">
       <div className="w-full max-w-md space-y-8 p-6">
         <div className="text-center">
           <h1 className="text-3xl font-bold text-white">Sign In</h1>
@@ -113,22 +113,22 @@ const SignInContent = () => {
           </div>
 
           <button
-            className="bg-linear-to-br relative group/btn from-black dark:from-zinc-900 dark:to-zinc-900 to-neutral-600 block dark:bg-zinc-800 w-full text-white rounded-md h-10 font-medium shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
+            className="block w-full h-10 rounded-md bg-primary text-primary-foreground font-medium hover:bg-[var(--hover-fill)] disabled:opacity-50"
             type="submit"
             disabled={isLoading}
           >
-            {isLoading ? "Signing in..." : "Sign in \u2192"}
+            {isLoading ? "Signing in..." : "Sign in"}
           </button>
 
           <div className="bg-linear-to-r from-transparent via-neutral-300 dark:via-neutral-700 to-transparent my-8 h-px w-full" />
 
           <button
             type="button"
-            className="relative group/btn flex space-x-2 items-center justify-start px-4 w-full text-black rounded-md h-10 font-medium shadow-input bg-gray-50 dark:bg-zinc-900 dark:shadow-[0px_0px_1px_1px_var(--neutral-800)]"
+            className="flex w-full items-center justify-center gap-2 h-10 rounded-md border border-border bg-transparent text-foreground font-medium"
             onClick={() => signIn("github", { callbackUrl: "/admin" })}
           >
-            <IconBrandGithub className="h-4 w-4 text-neutral-800 dark:text-neutral-300" />
-            <span className="text-neutral-700 dark:text-neutral-300 text-sm">
+            <IconBrandGithub className="h-4 w-4" />
+            <span className="text-sm">
               Continue with GitHub
             </span>
           </button>
@@ -140,7 +140,7 @@ const SignInContent = () => {
 
 export default function SignInPage() {
   return (
-    <Suspense fallback={<div className="text-white">Loading sign-in…</div>}>
+    <Suspense fallback={<div className="auth-screen p-6 text-foreground">Loading sign-in…</div>}>
       <SignInContent />
     </Suspense>
   );
